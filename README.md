@@ -1,21 +1,31 @@
-# 🌍 Air Quality Dashboard - NASA TEMPO
+# 🌍 Chica del Clima - Air quality dashboard
 
-A web-based dashboard designed to protect vulnerable populations from air pollution, using real-time air quality data, meteorological information, and scientific simulations.
+Hackathon prototype that estimates air risk for vulnerable groups by zone. It uses live weather and **simulated NO2**, inspired by NASA's TEMPO mission. Built in a team of 4 for the NASA Space Apps Challenge 2025.
+
+> [!IMPORTANT]
+> The NO2, the 24-hour forecast and the 7-day trend are simulated. Do not use them for health decisions.
+
+## Where the data comes from
+
+| Data | Source |
+|---|---|
+| Temperature, wind and humidity | Open-Meteo, live |
+| PM2.5 | OpenAQ; a fixed value (15.5) when there is no answer |
+| NO2, AQI and risk level | Simulated by zone type, hour and weather (`main.py`) |
 
 ## 🚀 Features
-- **Real-time Air Quality Monitoring:** Tropospheric NO2, PM2.5, and AQI data from NASA TEMPO
+- **Air quality estimate:** simulated NO2 and the AQI calculated from it
 - **Weather Integration:** Temperature, wind speed, and humidity metrics
 - **Vulnerability Analysis:** Identification of at-risk groups and risk level assessment
 - **Personalized Recommendations:** Action guidelines based on pollution levels
-- **Interactive Visualizations:** Historical trends and 24-hour forecasts
+- **Interactive Visualizations:** Simulated trend and 24-hour forecast
 - **Risk Mapping:** Visual representation of high-risk zones
 
 ## 🛠 Technologies Used
 - **Frontend:** HTML5, CSS3, JavaScript
 - **Backend:** FastAPI, Python 3.10
 - **Data Sources:** 
-  - NASA TEMPO API (Air quality data)
-  - OpenAQ API (Additional air quality metrics)
+  - OpenAQ API (PM2.5)
   - Open-Meteo API (Weather data)
 
 ## 📋 Prerequisites
@@ -23,7 +33,7 @@ A web-based dashboard designed to protect vulnerable populations from air pollut
 - **pip** (Python package manager)
 
 ## 🗂 Project Structure
-Nasa_Project/
+2025_NASA_Space_Apps_Challenge/
 
 ├── main.py
 
@@ -51,14 +61,14 @@ Nasa_Project/
 
 ```bash
 # Clone the repository
-git clone https://github.com/LimitCodev/Nasa_Project.git
-cd Nasa_Project
+git clone https://github.com/LimitCodev/2025_NASA_Space_Apps_Challenge.git
+cd 2025_NASA_Space_Apps_Challenge
 
 # Install dependencies
 python -m pip install -r requirements.txt
 
 # Launch the application
-py main.py
+python main.py
 
 # Access the dashboard
 # Open http://localhost:8000 in your browser
